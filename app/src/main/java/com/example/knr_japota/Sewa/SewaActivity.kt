@@ -57,9 +57,7 @@ class SewaActivity : AppCompatActivity() {
         }
 
         binding.btnSewa.setOnClickListener {
-
             val terpilih = semuaItem.filter { it.dipilih }
-
             if (terpilih.isEmpty()) {
                 Toast.makeText(
                     this,
@@ -68,12 +66,10 @@ class SewaActivity : AppCompatActivity() {
                 ).show()
                 return@setOnClickListener
             }
-
             val sharedPref = getSharedPreferences(
                 "user_pref",
                 Context.MODE_PRIVATE
             )
-
             val userId = sharedPref.getString("user_id", null)
             val token = sharedPref.getString("access_token", null)
 
@@ -85,7 +81,6 @@ class SewaActivity : AppCompatActivity() {
                 ).show()
                 return@setOnClickListener
             }
-
             lifecycleScope.launch {
                 try {
                     val api = SupabaseConfig.createRetrofit(token)
