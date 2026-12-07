@@ -1,5 +1,7 @@
 package com.example.knr_japota
 
+import android.graphics.Color
+import android.widget.ImageView
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -144,6 +146,9 @@ class BookingActivity : AppCompatActivity() {
                                         "Total: Rp 35.000\n\n" +
                                         "Status: Menunggu konfirmasi."
                             )
+                            .setNeutralButton("Lihat QR Tiket") { _, _ ->
+                                tampilkanQrTiket(namaLapangan)
+                            }
                             .setPositiveButton("OK") { dialog, _ ->
                                 dialog.dismiss()
                                 finish()
@@ -183,6 +188,32 @@ class BookingActivity : AppCompatActivity() {
                 Toast.makeText(this, "Tidak ada aplikasi peta", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    private fun tampilkanQrTiket(namaLapangan: String) {
+        val sharedPref = getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+        val username = sharedPref.getString("username", "Pemain") ?: "Pemain"
+        val tanggal = tanggalDipilih ?: "-"
+        val jam = jamDipilih ?: "-"
+
+        // isi QR: kode SMASH diikuti data booking, dipisah tanda |
+        val isiQr = "SMASH|$namaLapangan|$tanggal|$jam|$username"
+
+        val qrView = ImageView(this).apply {
+            setImageBitmap(QrUtil.create(isiQr))
+            setBackgroundColor(Color.WHITE)
+            setPadding(48, 48, 48, 48)
+        }
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle("E-Tiket $namaLapangan")
+            .setMessage("$tanggal | $jam\nPemesan: $username")
+            .setView(qrView)
+            .setPositiveButton("Tutup") { dialog, _ ->
+                dialog.dismiss()
+                finish()
+            }
+            .show()
     }
 
     private fun buatDaftarTanggal(): List<String> {
