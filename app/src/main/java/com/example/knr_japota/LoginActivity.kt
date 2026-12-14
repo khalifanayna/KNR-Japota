@@ -15,6 +15,7 @@ import com.example.knr_japota.Model.AuthRequest
 import com.example.knr_japota.api.SupabaseApi
 import com.example.knr_japota.Model.UserProfile
 import kotlinx.coroutines.launch
+import android.util.Log
 
 class LoginActivity : AppCompatActivity() {
 
@@ -183,12 +184,16 @@ class LoginActivity : AppCompatActivity() {
                         }
 
                     } else {
+                        val errorMessage = response.errorBody()?.string()
+
+                        Log.e(
+                            "LOGIN_DEBUG",
+                            "HTTP Code: ${response.code()} | Error: $errorMessage"
+                        )
 
                         Toast.makeText(
                             this@LoginActivity,
-                            "Login gagal: ${
-                                response.errorBody()?.string()
-                            }",
+                            "Login gagal: $errorMessage",
                             Toast.LENGTH_LONG
                         ).show()
                     }
