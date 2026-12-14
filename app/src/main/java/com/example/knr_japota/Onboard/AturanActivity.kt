@@ -1,4 +1,3 @@
-
 package com.example.knr_japota.Onboard
 
 import android.os.Bundle

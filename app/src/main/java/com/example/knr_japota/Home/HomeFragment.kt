@@ -19,6 +19,7 @@ import com.example.knr_japota.databinding.FragmentHomeBinding
 import com.example.knr_japota.databinding.ItemAturanBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.example.knr_japota.Onboard.PanduanActivity
+import com.example.knr_japota.Onboard.AturanActivity
 
 class HomeFragment : Fragment() {
 
@@ -55,7 +56,11 @@ class HomeFragment : Fragment() {
             startActivity(Intent(requireContext(), PanduanActivity::class.java)
             )
         }
-        binding.btnAturan.setOnClickListener { tampilkanDialogAturan() }
+        binding.btnAturan.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), AturanActivity::class.java)
+            )
+        }
         binding.btnSewa.setOnClickListener {
             startActivity(Intent(requireContext(), SewaActivity::class.java))
         }

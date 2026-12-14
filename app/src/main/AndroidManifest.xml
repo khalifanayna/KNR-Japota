@@ -82,6 +82,9 @@
         <activity
             android:name=".Onboard.AturanActivity"
             android:exported="false" />
+        <activity
+            android:name=".QrTiketActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

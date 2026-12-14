@@ -191,30 +191,27 @@ class BookingActivity : AppCompatActivity() {
     }
 
     private fun tampilkanQrTiket(namaLapangan: String) {
-        val sharedPref = getSharedPreferences("user_pref", Context.MODE_PRIVATE)
+
+        val sharedPref = getSharedPreferences(
+            "user_pref",
+            Context.MODE_PRIVATE
+        )
+
         val username = sharedPref.getString("username", "Pemain") ?: "Pemain"
         val tanggal = tanggalDipilih ?: "-"
         val jam = jamDipilih ?: "-"
 
-        // isi QR: kode SMASH diikuti data booking, dipisah tanda |
-        val isiQr = "SMASH|$namaLapangan|$tanggal|$jam|$username"
-
-        val qrView = ImageView(this).apply {
-            setImageBitmap(QrUtil.create(isiQr))
-            setBackgroundColor(Color.WHITE)
-            setPadding(48, 48, 48, 48)
+        val intent = Intent(this, QrTiketActivity::class.java).apply {
+            putExtra("namaLapangan", namaLapangan)
+            putExtra("tanggal", tanggal)
+            putExtra("jam", jam)
+            putExtra("username", username)
         }
 
-        MaterialAlertDialogBuilder(this)
-            .setTitle("E-Tiket $namaLapangan")
-            .setMessage("$tanggal | $jam\nPemesan: $username")
-            .setView(qrView)
-            .setPositiveButton("Tutup") { dialog, _ ->
-                dialog.dismiss()
-                finish()
-            }
-            .show()
+        startActivity(intent)
+        finish()
     }
+
 
     private fun buatDaftarTanggal(): List<String> {
         val hasil = mutableListOf<String>()
