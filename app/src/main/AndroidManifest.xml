@@ -85,6 +85,9 @@
         <activity
             android:name=".QrTiketActivity"
             android:exported="false" />
+        <activity
+            android:name=".Profile.EditProfileActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
